@@ -20,13 +20,13 @@ No vector database. No Python backend. Everything runs on Next.js + Convex.
 
 ## Tech Stack
 
-| Layer | Technology |
-|---|---|
-| Frontend | Next.js 16 (App Router), React 19, TypeScript |
-| Backend / DB | Convex (real-time database, scheduled actions, file storage) |
-| LLM | Google Gemini Flash via OpenRouter (`google/gemini-flash-1.5-8b`) |
-| Document processing | Datalab PDF → Markdown, custom PageIndex tree builder |
-| Styling | CSS custom properties, Tailwind |
+| Layer               | Technology                                                        |
+| ------------------- | ----------------------------------------------------------------- |
+| Frontend            | Next.js 16 (App Router), React 19, TypeScript                     |
+| Backend / DB        | Convex (real-time database, scheduled actions, file storage)      |
+| LLM                 | Google Gemini Flash via OpenRouter (`google/gemini-flash-1.5-8b`) |
+| Document processing | Datalab PDF → Markdown, custom PageIndex tree builder             |
+| Styling             | CSS custom properties, Tailwind                                   |
 
 ---
 

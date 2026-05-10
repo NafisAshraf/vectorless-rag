@@ -1,0 +1,239 @@
+@import "tailwindcss";
+
+:root {
+  --bg-base: #0f0f0f;
+  --bg-sidebar: #161616;
+  --bg-chat: #0f0f0f;
+  --bg-surface: #1e1e1e;
+  --bg-hover: #252525;
+  --bg-active: #2a2a2a;
+  --bg-input: #1a1a1a;
+  --border: #2e2e2e;
+  --border-subtle: #222222;
+  --text-primary: #e8e8e8;
+  --text-secondary: #888888;
+  --text-muted: #555555;
+  --accent: #6366f1;
+  --accent-hover: #7c7fff;
+  --accent-dim: #6366f120;
+  --green: #22c55e;
+  --yellow: #eab308;
+  --red: #ef4444;
+  --blue: #3b82f6;
+  --scrollbar-thumb: #3f3f3f;
+}
+
+@theme inline {
+  --color-background: var(--bg-base);
+  --color-foreground: var(--text-primary);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+::selection {
+  background: var(--accent-dim);
+  color: var(--text-primary);
+}
+
+/* ── App Layout ─────────────────────────────────────────────────────────────── */
+
+.app-layout {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background: var(--bg-base);
+  position: relative;
+}
+
+.chat-area-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Desktop: sidebar wrappers are fixed-width flex children */
+.sidebar-drawer-wrapper {
+  flex-shrink: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.sidebar-drawer-wrapper.drawer-left {
+  width: 240px;
+}
+
+.sidebar-drawer-wrapper.drawer-right {
+  width: 260px;
+}
+
+/* Backdrop for mobile drawers */
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 40;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+.sidebar-backdrop.visible {
+  display: block;
+}
+
+/* Mobile-only / Desktop-only utility classes */
+.mobile-only {
+  display: none !important;
+}
+
+/* Mobile top bar inside ChatArea */
+.mobile-top-bar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  height: 52px;
+  min-height: 52px;
+  background: var(--bg-sidebar);
+  border-bottom: 1px solid var(--border);
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* ── Mobile (≤ 767px) ────────────────────────────────────────────────────── */
+
+@media (max-width: 767px) {
+  .mobile-only {
+    display: flex !important;
+  }
+
+  .desktop-only {
+    display: none !important;
+  }
+
+  .mobile-top-bar {
+    display: flex;
+  }
+
+  /* On mobile, sidebar wrappers become fixed overlay drawers */
+  .sidebar-drawer-wrapper {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    height: auto; /* let top/bottom control height on mobile */
+    z-index: 50;
+    transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .sidebar-drawer-wrapper.drawer-left {
+    left: 0;
+    width: 240px;
+    transform: translateX(-100%);
+  }
+
+  .sidebar-drawer-wrapper.drawer-right {
+    right: 0;
+    width: 260px;
+    transform: translateX(100%);
+  }
+
+  .sidebar-drawer-wrapper.sidebar-open {
+    transform: translateX(0);
+    box-shadow: 4px 0 32px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Chat area fills full viewport width on mobile */
+  .chat-area-wrapper {
+    width: 100%;
+  }
+}
+
+/* ── Guidance step cards ────────────────────────────────────────────────────── */
+
+.guidance-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  text-align: left;
+  width: 100%;
+  max-width: 360px;
+}
+
+.guidance-step-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent-dim);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Onboarding file warning banner */
+.no-files-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: rgba(234, 179, 8, 0.08);
+  border: 1px solid rgba(234, 179, 8, 0.35);
+  border-radius: 8px;
+  margin-bottom: 10px;
+  font-size: 12.5px;
+  color: var(--yellow);
+}
+
+/* Spin animation */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Blink animation */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
